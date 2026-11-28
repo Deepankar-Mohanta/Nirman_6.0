@@ -1,4 +1,3 @@
-cat << 'EOF' > .github/workflows/deploy.yml
 name: Deploy Casha to GitHub Pages
 
 on:
@@ -24,4 +23,3 @@ jobs:
         with:
           path: ./dist
       - uses: actions/deploy-pages@v4
-EOF
