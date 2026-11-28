@@ -28,6 +28,7 @@ export interface AuthProviderAdapter {
   loginWithGoogle?: () => Promise<AuthSession>;
   logout(): Promise<void>;
   getCurrentSession(): AuthSession | null;
+  restoreSession?(): Promise<AuthSession | null>;
   switchDemoRole?(role: UserRole): Promise<AuthSession>;
   updateProfileLocally?(user: AuthUser): void;
 }
@@ -131,10 +132,22 @@ async function buildSessionFromFirebase(
 }
 
 // Firebase ID token har ~1 ghante mein badalta hai, isliye session mein refresh rakho.
+// Dhyan: Firebase ka login same browser ke saare tabs mein shared hota hai.
+// Agar kisi dusre tab mein account badal jaye, to is tab ka token kisi aur user ka ho
+// sakta hai (screen par A dikhe, par request B ke naam se jaye). Isliye sirf
+// SAME user ka token refresh karte hain, warna is tab ko login page par bhej dete hain.
 onIdTokenChanged(auth, async (fbUser) => {
-  if (fbUser && activeSession) {
-    activeSession = { ...activeSession, token: await fbUser.getIdToken() };
+  if (!activeSession) return;
+
+  if (!fbUser || fbUser.uid !== activeSession.user.id) {
+    activeSession = null;
+    if (window.location.pathname !== '/login') {
+      window.location.assign('/login');
+    }
+    return;
   }
+
+  activeSession = { ...activeSession, token: await fbUser.getIdToken() };
 });
 
 export const firebaseAuthProvider: AuthProviderAdapter = {
@@ -165,6 +178,25 @@ export const firebaseAuthProvider: AuthProviderAdapter = {
       throw friendlyFirebaseError(err);
     }
     return buildSessionFromFirebase();
+  },
+
+  // Page refresh ke baad Firebase ka saved login wapas lao (user ko dobara login na karna pade)
+  async restoreSession() {
+    await auth.authStateReady();
+    const fbUser = auth.currentUser;
+    if (!fbUser) return null;
+    try {
+      const token = await fbUser.getIdToken();
+      const res = await fetch('/api/auth/me', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as { user: AuthUser };
+      activeSession = { token, user: data.user, provider: 'firebase' };
+      return activeSession;
+    } catch {
+      return null;
+    }
   },
 
   async logout() {

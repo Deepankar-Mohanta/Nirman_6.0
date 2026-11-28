@@ -21,6 +21,31 @@ export default function App() {
     authService.getCurrentSession()
   );
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+
+  // Page refresh par saved Firebase login wapas lao
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const restored = (await authService.restoreSession?.()) ?? null;
+        if (cancelled) return;
+        if (restored) {
+          setSession(restored);
+          const path = window.location.pathname;
+          if (path === '/login' || path === '/register') {
+            window.history.replaceState({}, '', '/dashboard');
+            setRoute('/dashboard');
+          }
+        }
+      } finally {
+        if (!cancelled) setAuthReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -47,13 +72,13 @@ export default function App() {
 
   // Redirect unauthenticated users away from /dashboard to /login
   useEffect(() => {
-    if (route === '/dashboard' && !session) {
+    if (authReady && route === '/dashboard' && !session) {
       if (window.location.pathname !== '/login') {
         window.history.replaceState({}, '', '/login');
       }
       setRoute('/login');
     }
-  }, [route, session]);
+  }, [route, session, authReady]);
 
   const handleAuthSuccess = (nextSession: AuthSession) => {
     setSession(nextSession);
@@ -115,6 +140,15 @@ export default function App() {
       </span>
     </div>
   ) : null;
+
+  // Saved login check hone tak ek chhota loading screen (login page ka flicker na aaye)
+  if (!authReady) {
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center text-[#124630] text-sm">
+        Loading...
+      </div>
+    );
+  }
 
   if (route === '/dashboard' && session) {
     return (
