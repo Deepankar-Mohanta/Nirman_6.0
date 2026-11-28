@@ -1,4 +1,5 @@
-name: Deploy Casha Frontend
+cat << 'EOF' > .github/workflows/deploy.yml
+name: Deploy Casha to GitHub Pages
 
 on:
   push:
@@ -17,9 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+      - run: npm install --legacy-peer-deps
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
       - uses: actions/deploy-pages@v4
+EOF
