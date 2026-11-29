@@ -1,0 +1,94 @@
+{
+  "users": [
+    {
+      "id": "demo-user-ashutosh",
+      "fullName": "Ashutosh Care Foundation",
+      "email": "ashutosh2008@gmail.com",
+      "role": "organization",
+      "photoUrl": "/assets/org-demo-logo.svg",
+      "isVerified": false,
+      "emailVerified": true,
+      "hasPremium": false,
+      "isDemo": true,
+      "organizationId": "ORG-ACF-2026",
+      "organizationName": "Ashutosh Care Foundation"
+    },
+    {
+      "id": "donor-priya",
+      "fullName": "Priya Sharma",
+      "email": "priya.sharma@example.org",
+      "role": "donor",
+      "photoUrl": null,
+      "isVerified": false,
+      "isDemo": true
+    },
+    {
+      "id": "donor-rohan",
+      "fullName": "Rohan Mehta",
+      "email": "rohan.mehta@example.org",
+      "role": "donor",
+      "photoUrl": null,
+      "isVerified": false,
+      "isDemo": true
+    }
+  ],
+  "sessions": [],
+  "organizationProfiles": [
+    {
+      "organizationId": "ORG-ACF-2026",
+      "userId": "demo-user-ashutosh",
+      "organizationName": "Ashutosh Care Foundation",
+      "logoUrl": "/assets/org-demo-logo.svg",
+      "officialEmail": "ashutosh2008@gmail.com",
+      "mobileNumber": "+91 98110 44556",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "address": "18 Harmony Lane, Civil Lines, New Delhi 110054",
+      "location": "18 Harmony Lane, Civil Lines, New Delhi, Delhi",
+      "organizationType": "NGO",
+      "accountStatus": "active",
+      "emailVerified": true,
+      "verificationBadgeStatus": "not_requested",
+      "about": "Ashutosh Care Foundation coordinates neighborhood food rescue, warm clothing drives, and school supply support for families in need.",
+      "mission": "Connecting local donors directly with verified community needs so surplus food and essentials reach people with dignity and speed.",
+      "websiteUrl": "",
+      "socialLinks": {},
+      "publicContactVisibility": {
+        "showEmail": true,
+        "showPhone": false,
+        "showAddress": true
+      },
+      "acceptedCategories": [
+        "Food & Cooked Meals",
+        "Clothing and fabrics",
+        "Books and educational materials",
+        "Hygiene essentials"
+      ],
+      "achievements": [],
+      "published": false,
+      "acceptedTermsAt": "2026-11-26T23:37:10.083Z",
+      "createdAt": "2026-11-26T23:37:10.083Z",
+      "updatedAt": "2026-11-26T23:37:10.083Z"
+    }
+  ],
+  "organizationRequests": [],
+  "urgentRequests": [],
+  "donationGoals": [],
+  "qrCodeRecords": [],
+  "verifiedReceipts": [],
+  "donations": [],
+  "claims": [],
+  "deliveries": [],
+  "messages": [
+    {
+      "id": "msg-2",
+      "recipientId": "demo-user-ashutosh",
+      "senderName": "Lives Transformed Safety Team",
+      "subject": "Food & Item Listing Guidelines",
+      "body": "Remember: cooked food listings are strictly limited to meals cooked within the past 3 hours.",
+      "kind": "message",
+      "unread": true,
+      "createdAt": "2026-11-28T20:37:10.083Z"
+    }
+  ]
+}
