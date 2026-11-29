@@ -1,0 +1,6 @@
+{
+  "name": "CASHA",
+  "description": "Community donation and volunteering platform — CASHA, Powered by People.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
