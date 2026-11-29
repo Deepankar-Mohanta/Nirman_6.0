@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Ashutosh Care Foundation Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B4F28" />
+      <stop offset="100%" stop-color="#198744" />
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8F3DC" />
+      <stop offset="100%" stop-color="#74C69D" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#95D5B2" stroke-opacity="0.35" stroke-width="2.5" />
+  <path d="M64 94C64 68 82 46 102 39C99 66 84 85 64 94Z" fill="url(#leaf)" />
+  <path d="M64 94C64 70 48 49 26 42C29 67 44 85 64 94Z" fill="#B7E4C7" />
+  <circle cx="64" cy="40" r="9" fill="#F5B700" />
+</svg>
